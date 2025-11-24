@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login Seller - PawonKOE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<header class="navbar">
+    <div class="logo">PawonKOE.tikakue</div>
+<body class="bg-cream">
+ <header class="navbar">
+  <main class="center-page">
+    <div class="auth-card">
+      <h2>Masuk sebagai Penjual</h2>
+      <p class="muted">Masukkan kredensial seller Anda untuk mengakses dashboard</p>
+
+      <form action="dashboard.html" method="get" class="form">
+        <label>Username</label>
+        <input type="text" placeholder="    " required>
+
+        <label>Password</label>
+        <input type="password" placeholder="    " required>
+
+        <button class="btn-primary" type="submit">Masuk</button>
+      </form>
+
+      <p class="muted small">Ini contoh statis — tidak ada autentikasi nyata.</p>
+    </div>
+  </main>
+
+  <footer class="footer-small">
+    &copy; PawonKOE - Seller Panel
+  </footer>
+  <!-- contoh fetch login -->
+<script>
+async function login(e){
+  e.preventDefault();
+  const username = document.querySelector('#username').value;
+  const password = document.querySelector('#password').value;
+  const res = await fetch('http://localhost:3000/api/auth/login', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ username, password })
+  });
+  const data = await res.json();
+  if (data.token) {
+    localStorage.setItem('token', data.token);
+    // simpan seller info jika perlu
+    window.location.href = '/dashboard.html';
+  } else {
+    alert(data.error || 'Login gagal');
+  }
+}
+</script>
+
+</body>
+</html>

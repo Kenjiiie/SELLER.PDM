@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pesanan - PawonKOE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream">
+
+  <header class="navbar">
+    <div class="logo">PawonKOE.tikakue</div>
+    <nav><div style="margin-top:12px;">
+        <button class="btn-primary">  <a href="dashboard.html" class="active">Dashboard</a></button>
+        <button class="btn-primary">  <a href="product.html" >  Tambah Produk</a></button>
+        <button class="btn-primary">  <a href="manage-product.html" >  Kelola Produk</a></button>
+        <button class="btn-primary">  <a href="orders.html" > Pesanan</a></button>
+        <button class="btn-primary"> <a href="messages.html" > Pesan</a></button>
+        <button class="btn-primary"> <a href="ratings.html" >  Rating</a></button>
+        </div> 
+    </nav>
+  </header>
+  
+  <main class="dashboard">
+    <h1>Daftar Pesanan</h1>
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr><th>No</th><th>Invoice</th><th>Pembeli</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>#INV00123</td>
+            <td>Siti</td>
+            <td>Rp 120.000</td>
+            <td><span class="tag pending">Menunggu</span></td>
+            <td><a class="btn-small">Detail</a></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>#INV00120</td>
+            <td>Budi</td>
+            <td>Rp 85.000</td>
+            <td><span class="tag shipped">Dikirim</span></td>
+            <td><a class="btn-small">Detail</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer-small">
+    &copy; PawonKOE - Pesanan
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Seller - PawonKOE</title>
+  <link rel="stylesheet" href="style.css">
+ <div class="container">
+        
+</head>
+<body class="bg-cream">
+
+  <header class="navbar">
+    <div class="logo">PawonKOE.tikakue</div>
+    <nav><div style="margin-top:12px;">
+        <button class="btn-primary">  <a href="dashboard.html" class="active">Dashboard</a></button>
+        <button class="btn-primary">  <a href="product.html" >  Tambah Produk</a></button>
+        <button class="btn-primary">  <a href="manage-product.html" >  Kelola Produk</a></button>
+        <button class="btn-primary">  <a href="orders.html" > Pesanan</a></button>
+        <button class="btn-primary"> <a href="messages.html" > Pesan</a></button>
+        <button class="btn-primary"> <a href="ratings.html" >  Rating</a></button>
+        </div> 
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h1>Dashboard Penjual</h1>
+    <p class="muted">Ringkasan cepat toko Anda</p>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Produk</h3>
+        <p class="big">24</p>
+        <p class="muted">Total produk aktif</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Pesanan</h3>
+        <p class="big">12</p>
+        <p class="muted">Pesanan menunggu</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Pendapatan</h3>
+        <p class="big">Rp 4.580.000</p>
+        <p class="muted">Bulan ini (estimasi)</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Rating Rata-rata</h3>
+        <p class="big">4.5 ★</p>
+        <p class="muted">Berdasarkan 128 review</p>
+      </div>
+    </section>
+
+    <section class="cards-row">
+      <div class="card">
+        <h2>Pesanan Terbaru</h2>
+        <ul class="list-compact">
+          <li><strong>#INV00123</strong> — Kue nastar (2) — <span class="tag pending">Menunggu</span></li>
+          <li><strong>#INV00120</strong> — Kue pukis (5) — <span class="tag shipped">Dikirim</span></li>
+          <li><strong>#INV00116</strong> — Kue sagu (1) — <span class="tag packing">Packing</span></li>
+        </ul>
+        <a href="orders.html" class="link-btn">Lihat Semua Pesanan</a>
+      </div>
+
+      <div class="card">
+        <h2>Pesan Terbaru</h2>
+        <ul class="list-compact">
+          <li><strong>andre</strong> — "Apakah kue bisa dikirim besok?"</li>
+          <li><strong>kepyn</strong> — "Ada stok nastar cokelat?"</li>
+        </ul>
+        <a href="messages.html" class="link-btn">Buka Inbox</a>
+      </div>
+    </section> 
+  <footer class="footer">
+    &copy; PawonKOE • Dashboard Penjual
+  </footer>
+
+</body>
+</html>

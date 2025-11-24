@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tambah Produk - PawonKOE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream">
+
+  <header class="navbar">
+    <div class="logo">PawonKOE.tikakue</div>
+   <nav><div style="margin-top:12px;">
+        <button class="btn-primary">  <a href="dashboard.html" class="active">Dashboard</a></button>
+        <button class="btn-primary">  <a href="product.html" >  Tambah Produk</a></button>
+        <button class="btn-primary">  <a href="manage-product.html" >  Kelola Produk</a></button>
+        <button class="btn-primary">  <a href="orders.html" > Pesanan</a></button>
+        <button class="btn-primary"> <a href="messages.html" > Pesan</a></button>
+        <button class="btn-primary"> <a href="ratings.html" >  Rating</a></button>
+        </div> 
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h1>Tambah Produk Baru</h1>
+
+    <div class="card">
+      <form class="form" onsubmit="return false;">
+        <label>Nama Produk</label>
+        <input type="text" placeholder="Contoh: nastar nanas" required>
+
+        <label>Kategori</label>
+        <select>
+          <option>Cookies</option>
+          <option>Kue Basah</option>
+          <option>Roti</option>
+          <option>Other</option>
+        </select>
+
+        <label>Harga (Rp)</label>
+        <input type="text" placeholder="0" required>
+
+        <label>Stok (pcs)</label>
+        <input type="number" min="0" value="0" required>
+
+        <label>Promo (opsional)</label>
+        <input type="text" placeholder="Diskon 10% atau Harga Promo">
+
+        <label>Deskripsi</label>
+        <textarea rows="4" placeholder="Deskripsi singkat produk"></textarea>
+
+        <label>Upload Gambar (contoh)</label>
+        <input type="file" disabled>
+        <p class="muted small">Input file non-fungsional pada versi statis.</p>
+
+        <div style="margin-top:12px;">
+          <button class="btn-primary">Simpan Produk</button>
+          <a href="manage-product.html" class="btn-ghost">Batal</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer-small">
+    &copy; PawonKOE - Tambah Produk
+  </footer>
+<script>
+ async function tambahProduk(formElem) {
+  const token = localStorage.getItem('token');
+  const fd = new FormData(formElem);
+  const res = await fetch('http://localhost:3000/api/products', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + token
+    },
+    body: fd
+  });
+  const data = await res.json();
+  console.log(data);
+} 
+</script>
+</body>
+</html>

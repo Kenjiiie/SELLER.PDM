@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pesan - PawonKOE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream">
+
+  <header class="navbar">
+    <div class="logo">PawonKOE.tikakue</div>
+    <nav><div style="margin-top:12px;">
+        <button class="btn-primary">  <a href="dashboard.html" class="active">Dashboard</a></button>
+        <button class="btn-primary">  <a href="product.html" >  Tambah Produk</a></button>
+        <button class="btn-primary">  <a href="manage-product.html" >  Kelola Produk</a></button>
+        <button class="btn-primary">  <a href="orders.html" > Pesanan</a></button>
+        <button class="btn-primary"> <a href="messages.html" > Pesan</a></button>
+        <button class="btn-primary"> <a href="ratings.html" >  Rating</a></button>
+        </div> 
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h1>Pesan dari Pembeli</h1>
+
+    <div class="card messages-grid">
+      <aside class="messages-list">
+        <div class="msg-item active"><strong>andre</strong><span class="muted small">— 10:12</span><div class="muted small">"Apakah kue bisa dikirim besok?"</div></div>
+        <div class="msg-item"><strong>kepyn</strong><span class="muted small">— 09:05</span><div class="muted small">"Stok nastar tersedia?"</div></div>
+        <div class="msg-item"><strong>chellin</strong><span class="muted small">— 07:40</span><div class="muted small">"Bagaimana cara bayar COD?"</div></div>
+      </aside>
+
+      <section class="message-view">
+        <h3>Chat dengan andre</h3>
+        <div class="chat-box">
+          <div class="bubble from-other">Apakah kue bisa dikirim besok?</div>
+          <div class="bubble from-me">Bisa, mas. Kami kirim sore hari.</div>
+          <div class="bubble from-other">Baik, terima kasih.</div>
+        </div>
+        <form class="form" onsubmit="return false;">
+          <label>Balas</label>
+          <input type="text" placeholder="Tulis balasan...">
+          <div style="margin-top:8px;">
+            <button class="btn-primary">Kirim</button>
+            <a href="dashboard.html" class="btn-ghost">Selesai</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-small">
+    &copy; PawonKOE - Pesan Pembeli
+  </footer>
+  
+<script>
+  await fetch('http://localhost:3000/api/messages', {
+  method:'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + token
+  },
+  body: JSON.stringify({ sender:'seller', name:'Saya', message:'Halo pembeli!' })
+}); 
+</script>
+
+</body>
+</html>
